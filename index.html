@@ -6,6 +6,70 @@
 <title>30-Day Python Backend Internship Roadmap</title>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
+  /* PASSWORD PROTECTION */
+body.locked > main,
+body.locked > dialog {
+    display: none !important;
+}
+
+#loginScreen {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: #f6f8fc;
+}
+
+.login-box {
+    width: 100%;
+    max-width: 400px;
+    background: white;
+    padding: 35px;
+    border-radius: 18px;
+    border: 1px solid #dde4ef;
+    box-shadow: 0 15px 40px rgba(16,42,86,0.1);
+    text-align: center;
+}
+
+.login-box h2 {
+    margin-bottom: 8px;
+    color: #102a56;
+}
+
+.login-box p {
+    margin-bottom: 24px;
+}
+
+.login-box input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #dde4ef;
+    border-radius: 8px;
+    margin-bottom: 12px;
+    outline: none;
+}
+
+.login-box input:focus {
+    border-color: #0f8b8d;
+}
+
+.login-box button {
+    width: 100%;
+    padding: 12px;
+    background: #102a56;
+    color: white;
+    border: none;
+    border-radius: 8px;
+}
+
+#loginError {
+    color: #b42342;
+    font-size: 13px;
+    margin-top: 12px;
+}
 :root{--navy:#102a56;--teal:#0f8b8d;--indigo:#4f46b8;--emerald:#0c8f62;--bg:#f6f8fc;--card:#fff;--line:#dde4ef;--muted:#5b6880}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--navy);font:15px/1.5 Manrope,system-ui,"Segoe UI",sans-serif}
@@ -56,6 +120,26 @@ dialog::backdrop{background:#102a5688}
 </style>
 </head>
 <body>
+  <div id="loginScreen">
+    <div class="login-box">
+        <h2>Welcome Back</h2>
+        <p>Enter your password to access your roadmap.</p>
+
+        <form id="loginForm">
+            <input
+                type="password"
+                id="passwordInput"
+                placeholder="Enter your password"
+                autocomplete="current-password"
+                required
+            >
+
+            <button type="submit">Unlock Roadmap</button>
+        </form>
+
+        <p id="loginError"></p>
+    </div>
+</div>
 <main class="wrap">
 <header class="card hero">
   <div class="top">
@@ -276,6 +360,38 @@ window.addEventListener("storage",e=>{
 });
 try{localStorage.setItem(KEY+".test","1");localStorage.removeItem(KEY+".test")}catch(e){canSave=false;$("warn").hidden=false}
 renderDay();
+// PASSWORD PROTECTION
+document.body.classList.add("locked");
+
+const CORRECT_PASSWORD = "103350";
+
+const loginForm = document.getElementById("loginForm");
+const passwordInput = document.getElementById("passwordInput");
+const loginError = document.getElementById("loginError");
+const loginScreen = document.getElementById("loginScreen");
+
+// Keep access for the current browser tab session
+if (sessionStorage.getItem("roadmapUnlocked") === "true") {
+    document.body.classList.remove("locked");
+    loginScreen.style.display = "none";
+}
+
+loginForm.addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    if (passwordInput.value === CORRECT_PASSWORD) {
+        sessionStorage.setItem("roadmapUnlocked", "true");
+
+        document.body.classList.remove("locked");
+        loginScreen.style.display = "none";
+
+        passwordInput.value = "";
+    } else {
+        loginError.textContent = "Incorrect password. Please try again.";
+        passwordInput.value = "";
+        passwordInput.focus();
+    }
+});
 </script>
 </body>
 </html>
