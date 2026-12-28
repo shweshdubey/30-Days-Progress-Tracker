@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>30-Day Python Backend Internship Roadmap</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#102a56;--teal:#0f8b8d;--indigo:#4f46b8;--emerald:#0c8f62;--bg:#f6f8fc;--card:#fff;--line:#dde4ef;--muted:#5b6880}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--navy);font:15px/1.5 Manrope,system-ui,"Segoe UI",sans-serif}
+.wrap{max-width:1100px;margin:auto;padding:24px 16px 64px}
+h1{font-size:clamp(1.6rem,4vw,2.4rem);line-height:1.15;margin:0 0 4px;letter-spacing:-.02em}
+h2{font-size:1.2rem;margin:0}h3{font-size:.95rem;margin:0 0 6px;color:var(--indigo)}
+p{margin:0;color:var(--muted)}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 14px;font-weight:600}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-top:16px}
+.hero{background:var(--navy);color:#fff;border:0;padding:26px}
+.hero p{color:#c7d4ee}
+.top{display:flex;justify-content:space-between;gap:16px;align-items:end;flex-wrap:wrap}
+.pct{font-size:3.2rem;font-weight:800;line-height:1}
+.bar{height:10px;border-radius:9px;background:#e5eaf3;overflow:hidden;margin:10px 0}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--emerald));transition:width .5s}
+.hero .bar{height:14px;background:#2a4475}.hero .bar i{background:#34d399}
+.stats{display:flex;gap:28px;flex-wrap:wrap}.stats b{font-size:1.4rem;display:block}
+.weeks{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:16px}
+.weeks .card{margin:0;padding:14px 16px}
+.days{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;margin:14px 0}
+.day{padding:6px 0;line-height:1.2;background:linear-gradient(to top,#c9eedd var(--p),#fff var(--p))}
+.day small{display:block;font-size:.7rem;color:var(--muted)}
+.day.on{border:2px solid var(--indigo)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+label.t{display:flex;gap:10px;align-items:flex-start;padding:7px 8px;border-radius:8px;cursor:pointer}
+label.t:hover{background:#f0f4fb}
+label.t input{width:18px;height:18px;margin:2px 0 0;flex:none;accent-color:var(--emerald)}
+label.t.done{background:#e9f8f1;color:var(--emerald)}
+label.t.done span{text-decoration:line-through}
+label.t em{margin-left:auto;font-style:normal;font-size:.75rem;color:var(--muted);white-space:nowrap}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:24px}
+.tools input{flex:1;min-width:200px;border:1px solid var(--line);border-radius:8px;padding:8px 12px;background:#fff}
+.tools button[aria-pressed=true]{background:var(--indigo);border-color:var(--indigo);color:#fff}
+.wh{display:flex;width:100%;justify-content:space-between;gap:12px;border:0;padding:0;background:none;text-align:left;align-items:center}
+.wh small{display:block;color:var(--muted);font-weight:500}
+.grid{columns:3 260px;column-gap:24px;margin-top:8px}
+.group{break-inside:avoid;margin-bottom:18px}
+.win{background:#e9f8f1;border:1px solid #9bd9bd;border-radius:10px;padding:10px 14px;margin-top:12px;color:#086343;font-weight:700}
+[hidden]{display:none!important}
+dialog{border:0;border-radius:16px;padding:24px;max-width:380px;color:var(--navy)}
+dialog::backdrop{background:#102a5688}
+.danger{background:#b42342;color:#fff;border-color:#b42342}
+#warn{color:#9a4b00;margin-top:10px}
+@media(max-width:640px){.days{grid-template-columns:repeat(5,1fr)}.cols{grid-template-columns:1fr}.card{padding:16px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header class="card hero">
+  <div class="top">
+    <div><h1>30-Day Python Backend<br>Internship Roadmap</h1><p>Tick only what you have really learned.</p></div>
+    <div class="pct" id="pct">0%</div>
+  </div>
+  <div class="bar" role="progressbar" aria-label="Overall progress" id="obar"><i></i></div>
+  <div class="stats">
+    <div><b id="total"></b>total topics</div><div><b id="done"></b>completed</div><div><b id="left"></b>remaining</div>
+  </div>
+</header>
+<p id="warn" role="alert" hidden>This browser is blocking storage, so progress will be lost when you close the page. Open the file in Chrome, Edge or Firefox.</p>
+<div class="weeks" id="weekCards"></div>
+
+<section class="card">
+  <h2>Daily planner</h2>
+  <p>Pick a day. Green fill shows how much of it you have finished.</p>
+  <div class="days" id="days"></div>
+  <h2 id="dayTitle"></h2>
+  <div class="bar"><i id="dayBar"></i></div>
+  <p id="dayText"></p>
+  <div class="cols">
+    <div><h3>Daily study timetable (7.5 hours)</h3><div id="timetable"></div></div>
+    <div><h3>Topics for this day</h3><div id="dayTopics"></div></div>
+  </div>
+</section>
+
+<div class="tools">
+  <input id="search" type="search" placeholder="Search topics, e.g. JWT or joins" aria-label="Search topics">
+  <button data-f="all" aria-pressed="true">All</button>
+  <button data-f="done" aria-pressed="false">Completed</button>
+  <button data-f="pending" aria-pressed="false">Pending</button>
+  <button id="reset">Reset progress</button>
+</div>
+<p id="none" class="card" hidden>No topics match. Clear the search or choose “All”.</p>
+<div id="roadmap"></div>
+</main>
+
+<dialog id="confirm">
+  <h2>Reset all progress?</h2>
+  <p>Every topic and daily timetable tick will be cleared. This cannot be undone.</p>
+  <div class="tools"><button id="cancel" autofocus>Keep my progress</button><button id="yes" class="danger">Reset progress</button></div>
+</dialog>
+
+<script>
+const TIMETABLE=["DSA – 2 hours","SQL – 1 hour","Python & Backend – 2 hours","Project Development – 1.5 hours","Tools & Career – 1 hour"];
+const list=s=>s.split("|");
+const WEEKS=[
+{name:"Week 1: Foundations",from:1,to:7,groups:{
+"Python":list("Lists, tuples, dictionaries and sets|Functions and comprehensions|OOP: classes, objects and inheritance|Exception handling|Modules and packages|Virtual environments"),
+"DSA":list("Big O notation|Basic mathematics|Arrays and strings|Hashing|Searching and sorting"),
+"SQL":list("SELECT, DISTINCT, WHERE|ORDER BY and LIMIT|INSERT, UPDATE and DELETE|INNER JOIN and LEFT JOIN|Aggregate functions|GROUP BY and HAVING|CREATE TABLE"),
+"Tools":list("Linux basics|venv|Git fundamentals|Git branches and merging|GitHub repository management|.gitignore")}},
+{name:"Week 2: Backend Development",from:8,to:14,groups:{
+"DSA":list("Two pointers|Sliding window|Binary search|Recursion fundamentals"),
+"SQL":list("Primary and foreign keys|Database relationships|One-to-many relationships|Database constraints|Indexing fundamentals|Basic subqueries|PostgreSQL-specific syntax"),
+"HTTP & REST":list("Client-server architecture|HTTP requests and responses|GET, POST, PUT, PATCH and DELETE|HTTP status codes|JSON|REST API principles"),
+"FastAPI":list("Installing FastAPI|Project structure|Routes and endpoints|HTTP methods|Path parameters|Query parameters|Request and response models|Pydantic validation|Error handling|Swagger documentation"),
+"PostgreSQL + SQLAlchemy":list("PostgreSQL installation|Database and table creation|Connecting Python to PostgreSQL|SQLAlchemy engine and sessions|ORM models|CRUD operations")}},
+{name:"Week 3: Main Project",note:"Project: Job Application Management API",from:15,to:21,groups:{
+"Project Architecture":list("Project folder structure|Routes, models and schemas|Environment variables|Database connection management"),
+"Database":list("User model|JobApplication model|PostgreSQL|SQLAlchemy ORM|Foreign keys and relationships"),
+"Authentication":list("Password hashing using bcrypt|User registration|User login|JWT access tokens|Bearer authentication|Protected routes"),
+"API Features":list("Create job applications|View all applications|View individual applications|Update applications|Delete applications|Filter by application status|Pagination|User-specific data access"),
+"API Testing":list("Postman collections|Request and response validation|Error handling|HTTP status codes")}},
+{name:"Week 4: Testing, Deployment & Career",from:22,to:30,groups:{
+"DSA":list("Arrays and strings revision|Hashing|Two pointers|Sliding window|Binary search|Recursion|Basic linked lists and stacks"),
+"SQL":list("JOINs|GROUP BY and HAVING|Subqueries|Aggregate functions|Primary and foreign keys|Indexing|SQL interview questions"),
+"Testing":list("pytest fundamentals|FastAPI TestClient|Unit testing|API testing|Authentication testing|CRUD endpoint testing"),
+"Docker & Deployment":list("Docker fundamentals|Images and containers|Dockerfile|Environment variables|Containerising FastAPI|Render or Railway deployment|Production database configuration"),
+"Project Polish":list("Professional README|Installation instructions|Environment variable example|API documentation|Screenshots|GitHub cleanup|Live deployment link"),
+"Career":list("One-page resume|LinkedIn improvement|GitHub profile improvement|Python interview preparation|SQL interview preparation|DSA interview preparation|FastAPI interview questions|Internship applications")}}
+];
+
+// Build topics and spread each week's subjects evenly across its days.
+const TOPICS=[];
+WEEKS.forEach((w,wi)=>{
+  const items=[];
+  Object.entries(w.groups).forEach(([g,names],gi)=>names.forEach((name,i)=>
+    items.push({id:`${wi+1}|${g}|${name}`,name,group:g,week:wi,pos:(i+.5)/names.length,gi})));
+  const ordered=[...items].sort((a,b)=>a.pos-b.pos||a.gi-b.gi);
+  ordered.forEach((t,i)=>t.day=w.from+Math.floor(i*(w.to-w.from+1)/ordered.length));
+  TOPICS.push(...items);
+});
+
+const KEY="pyBackendRoadmap.v1";
+let state={done:{},day:1,closed:{}},filter="all",canSave=true;
+try{
+  const saved=JSON.parse(localStorage.getItem(KEY));
+  if(saved&&saved.done)state={...state,...saved};
+}catch(e){}
+const $=id=>document.getElementById(id);
+function save(){
+  if(!canSave)return;
+  try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){canSave=false;$("warn").hidden=false}
+}
+const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e};
+const pc=(d,t)=>t&&d===t?100:Math.floor(d/t*100)||0;
+const count=a=>a.filter(t=>state.done[t.id]).length;
+
+function check(id,text,tag){
+  const l=el("label","t"),c=el("input");
+  c.type="checkbox";c.dataset.id=id;
+  l.append(c,el("span","",text));
+  if(tag)l.append(el("em","",tag));
+  return l;
+}
+
+WEEKS.forEach((w,wi)=>{
+  const card=el("div","card");card.id="wc"+wi;
+  card.innerHTML='<b></b><div class="bar"><i></i></div><p></p>';
+  card.querySelector("b").textContent=w.name;
+  $("weekCards").append(card);
+
+  const sec=el("section","card");sec.id="week"+wi;
+  const head=el("button","wh");
+  head.innerHTML='<span><h2></h2><small></small></span><span class="tog"></span>';
+  head.querySelector("h2").textContent=w.name;
+  head.onclick=()=>{state.closed[wi]=!state.closed[wi];save();render()};
+  const win=el("div","win",`${w.name.split(":")[0]} complete. Every topic is ticked. Well done!`);
+  const grid=el("div","grid");
+  Object.keys(w.groups).forEach(g=>{
+    const box=el("div","group");box.append(el("h3","",g));
+    TOPICS.filter(t=>t.week===wi&&t.group===g).forEach(t=>box.append(check(t.id,t.name,"Day "+t.day)));
+    grid.append(box);
+  });
+  sec.append(head,win,grid);$("roadmap").append(sec);
+});
+
+for(let d=1;d<=30;d++){
+  const b=el("button","day");b.dataset.day=d;
+  b.onclick=()=>{state.day=d;save();renderDay()};
+  $("days").append(b);
+}
+const dayIds=d=>[...TIMETABLE.map((_,i)=>`time|${d}|${i}`),...TOPICS.filter(t=>t.day===d).map(t=>t.id)];
+const dayDone=d=>dayIds(d).filter(id=>state.done[id]).length;
+
+function renderDay(){
+  const d=state.day;
+  $("timetable").replaceChildren(...TIMETABLE.map((x,i)=>check(`time|${d}|${i}`,x)));
+  $("dayTopics").replaceChildren(...TOPICS.filter(t=>t.day===d).map(t=>check(t.id,t.name,t.group)));
+  render();
+}
+
+function render(){
+  // checkboxes (a topic can appear in both the planner and the roadmap)
+  document.querySelectorAll("input[data-id]").forEach(c=>{
+    c.checked=!!state.done[c.dataset.id];
+    c.parentElement.classList.toggle("done",c.checked);
+  });
+  const n=count(TOPICS),total=TOPICS.length,p=pc(n,total);
+  $("pct").textContent=p+"%";$("total").textContent=total;$("done").textContent=n;$("left").textContent=total-n;
+  $("obar").firstElementChild.style.width=p+"%";$("obar").setAttribute("aria-valuenow",p);
+
+  const q=$("search").value.trim().toLowerCase();
+  let shown=0;
+  WEEKS.forEach((w,wi)=>{
+    const ts=TOPICS.filter(t=>t.week===wi),d=count(ts),wp=pc(d,ts.length);
+    const text=`${d} completed, ${ts.length-d} remaining (${wp}%)`;
+    const card=$("wc"+wi),sec=$("week"+wi);
+    card.querySelector("i").style.width=wp+"%";card.querySelector("p").textContent=text;
+    sec.querySelector("small").textContent=`Days ${w.from}–${w.to}. ${w.note?w.note+". ":""}${text}`;
+    let visible=0;
+    sec.querySelectorAll(".group").forEach(g=>{
+      let inGroup=0;
+      g.querySelectorAll("label").forEach(l=>{
+        const c=l.querySelector("input");
+        const match=(filter==="all"||(filter==="done")===c.checked)&&
+          (c.dataset.id.slice(2).replace("|"," ").toLowerCase().includes(q));
+        l.hidden=!match;if(match)inGroup++;
+      });
+      g.hidden=!inGroup;visible+=inGroup;
+    });
+    shown+=visible;
+    // searching opens collapsed weeks so matches are never hidden
+    const open=q?true:!state.closed[wi];
+    sec.hidden=!visible;
+    sec.querySelector(".grid").hidden=!open;
+    sec.querySelector(".wh").setAttribute("aria-expanded",open);
+    sec.querySelector(".tog").textContent=open?"Collapse":"Expand";
+    sec.querySelector(".win").hidden=d!==ts.length;
+  });
+  $("none").hidden=shown>0;
+
+  document.querySelectorAll(".day").forEach(b=>{
+    const d=+b.dataset.day,dp=pc(dayDone(d),dayIds(d).length);
+    b.innerHTML=`${d}<small>${dp}%</small>`;
+    b.style.setProperty("--p",dp+"%");
+    b.classList.toggle("on",d===state.day);
+    b.setAttribute("aria-label",`Day ${d}, ${dp}% complete`);
+  });
+  const d=state.day,dn=dayDone(d),dt=dayIds(d).length,dp=pc(dn,dt);
+  $("dayTitle").textContent=`Day ${d}: ${dp}% complete`;
+  $("dayBar").style.width=dp+"%";
+  $("dayText").textContent=`${dn} of ${dt} daily tasks done (timetable blocks and topics).`;
+}
+
+// Only a click on a checkbox ever changes completion.
+document.addEventListener("change",e=>{
+  const id=e.target.dataset.id;
+  if(!id)return;
+  if(e.target.checked)state.done[id]=true;else delete state.done[id];
+  save();render();
+});
+$("search").oninput=render;
+document.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>{
+  filter=b.dataset.f;
+  document.querySelectorAll("[data-f]").forEach(x=>x.setAttribute("aria-pressed",x===b));
+  render();
+});
+$("reset").onclick=()=>$("confirm").showModal();
+$("cancel").onclick=()=>$("confirm").close();
+$("yes").onclick=()=>{state.done={};state.day=1;save();$("confirm").close();renderDay()};
+// keep two open tabs in step
+window.addEventListener("storage",e=>{
+  if(e.key!==KEY)return;
+  try{state={...state,...JSON.parse(e.newValue)};renderDay()}catch(x){}
+});
+try{localStorage.setItem(KEY+".test","1");localStorage.removeItem(KEY+".test")}catch(e){canSave=false;$("warn").hidden=false}
+renderDay();
+</script>
+</body>
+</html>
