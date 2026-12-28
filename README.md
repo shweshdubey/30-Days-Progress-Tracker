@@ -19,7 +19,7 @@ A simple, interactive 30-day learning tracker designed to help beginners prepare
 - Browser Local Storage
 
 ### Live Demo
-[View Roadmap](https://shweshdubey.github.io/30-Days-Progress-Tracker/YOUR_GITHUB_PAGES_LINK)
+[View Roadmap](https://shweshdubey.github.io/30-Days-Progress-Tracker/)
 
 ### Getting Started
 1. Clone this repository.
