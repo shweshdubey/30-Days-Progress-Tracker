@@ -13,10 +13,11 @@ A simple, interactive 30-day learning tracker designed to help beginners prepare
 - Responsive and minimal interface.
 
 ### Tech Stack
-- HTML5
-- CSS3
-- JavaScript
-- Browser Local Storage
+30-Days-Progress-Tracker/
+│
+├── index.html
+├── style.css
+└── script.js
 
 ### Live Demo
 [View Roadmap](https://shweshdubey.github.io/30-Days-Progress-Tracker/)
