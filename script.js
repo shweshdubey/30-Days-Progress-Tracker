@@ -454,7 +454,7 @@ function render() {
 
     $("dayBar").style.width = dp + "%";
 
-    got$("dayText").textContent =
+    $("dayText").textContent =
     `${dn} of 4 subjects completed (25% each).`;
 
 }
